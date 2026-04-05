@@ -22,18 +22,25 @@ class AuthenticatedSessionController extends Controller
     /**
      * Handle an incoming authentication request.
      */
-    public function store(LoginRequest $request)
-    {
-        $request->authenticate();
-        $request->session()->regenerate();
+   public function store(LoginRequest $request)
+{
+    $request->authenticate(); // এখানে লগইন হচ্ছে
+    $request->session()->regenerate();
 
-        if (auth()->user()->role === 'admin') {
-            return redirect()->route('admin.dashboard');
-        }
+    // লগইন হওয়ার পরেই কেবল আমরা ইউজার অবজেক্ট পাবো
+    $user = auth()->user();
+    
+    // ডাটাবেস আপডেট
+    $user->update([
+        'last_login_at' => now(),
+    ]);
 
-        return redirect()->route('user.dashboard');
+    if ($user->role === 'admin') {
+        return redirect()->route('admin.dashboard');
     }
 
+    return redirect()->route('user.dashboard');
+}
 
     /**
      * Destroy an authenticated session.

@@ -34,5 +34,10 @@ return [
             'channel' => env('SLACK_BOT_USER_DEFAULT_CHANNEL'),
         ],
     ],
+    
+    'inactivity' => [
+    'days' => env('INACTIVE_USER_DAYS', 7),
+     ],
+    
 
 ];
